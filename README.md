@@ -280,35 +280,6 @@ to penalties and interest.
 
 ---
 
-## ☁️ Deployment (Streamlit Cloud)
-
-1. Push code to GitHub (do **not** commit `.env`)
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Connect your repo
-4. Set **Main file path:** `app.py`
-5. Add secrets in Streamlit Cloud:
-
-```toml
-GROQ_API_KEY = "your_key"
-GROQ_MODEL = "llama-3.3-70b-versatile"
-```
-
-6. Deploy → share live link in submission
-
----
-
-## 📦 Submission Checklist (LegalX Round 2)
-
-| Item | Status |
-|------|--------|
-| GitHub Repository Link | ⬜ Add your repo URL |
-| README Documentation | ✅ This file |
-| Demo Video | ⬜ Record 3–5 min walkthrough |
-| Deployment Link | ⬜ Add Streamlit Cloud URL |
-| Architecture Diagram | ✅ Included above (Mermaid) |
-
----
-
 ## 🔮 Future Scalability (Product Thinking)
 
 | Current | Future Enhancement |
@@ -339,15 +310,6 @@ GROQ_MODEL = "llama-3.3-70b-versatile"
 
 This application is built for **educational and internship assessment purposes only**.  
 It does **not** constitute legal advice. Always consult a qualified lawyer for legal matters.
-
----
-
-## 👤 Author
-
-**Your Name**  
-LegalX AI/ML Internship — Round 2 Candidate  
-GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)  
-Email: your.email@example.com
 
 ---
 
