@@ -2,6 +2,7 @@ import streamlit as st
 
 from llm import answer_legal_question, process_legal_content
 from topics import add_topic, build_context, load_topics
+from tts import render_listen_control
 
 st.set_page_config(
     page_title="AI Legal Knowledge Centre",
@@ -41,6 +42,7 @@ def render_topic(topic: dict) -> None:
 
     st.markdown("#### Legal Summary")
     st.info(topic["summary"])
+    render_listen_control(topic["summary"], key=f"summary_{topic['topic_name']}")
 
     col1, col2 = st.columns(2)
     with col1:
@@ -137,10 +139,15 @@ def assistant_tab() -> None:
 
     st.caption('Example: "What is punishment under POCSO?"')
 
-    for msg in st.session_state.chat_history:
+    for i, msg in enumerate(st.session_state.chat_history):
         if msg["topic"] == selected_name:
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
+                if msg["role"] == "assistant":
+                    render_listen_control(
+                        msg["content"],
+                        key=f"assistant_{selected_name}_{i}",
+                    )
 
     question = st.chat_input("Ask a legal question...")
     if question:
@@ -161,6 +168,10 @@ def assistant_tab() -> None:
         )
         with st.chat_message("assistant"):
             st.write(answer)
+            render_listen_control(
+                answer,
+                key=f"assistant_{selected_name}_{len(st.session_state.chat_history) - 1}",
+            )
 
 
 def main() -> None:

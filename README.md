@@ -1,4 +1,4 @@
-AI Legal# ⚖️ Mini LegalX AI Knowledge Centre
+# ⚖️ Mini LegalX AI Knowledge Centre
 
 > **LegalX AI/ML Internship — Round 2 Assessment Project**  
 > An automated AI-powered system that processes raw legal content and converts it into structured, beginner-friendly legal knowledge — with a context-aware legal assistant.
@@ -17,6 +17,7 @@ Instead of manually writing summaries or hardcoding legal content, this system *
 2. Uses **Groq LLM (Llama 3.3 70B)** to generate structured legal knowledge
 3. Stores and displays it as legal cards, summaries, and key information
 4. Powers a **context-grounded AI Legal Assistant** that answers user questions only from the selected topic
+5. Lets users **listen to legal summaries and AI answers** via built-in Text-to-Speech (English & Hindi)
 
 This project demonstrates **automation, product thinking, AI engineering, and scalable architecture** — not a simple API wrapper.
 
@@ -46,6 +47,7 @@ Indian legal content is often written in complex language. Non-lawyers struggle 
 | **Process Any Legal Topic** | POCSO, RTI, Consumer Protection, GST, Cyber Crime — any pasted content |
 | **Persistent Storage** | Processed topics saved to JSON for reuse across sessions |
 | **Pre-loaded Sample Topics** | POCSO Act, RTI Act, Consumer Protection Act included for demo |
+| **Text-to-Speech (Listen)** | Legal summaries and AI answers can be played as audio in English or Hindi |
 
 ---
 
@@ -72,6 +74,9 @@ Structured Legal Knowledge
       │
       ▼
 Saved to topics.json → Browse UI + AI Assistant Context
+      │
+      ▼
+Optional: gTTS converts summary / answers → MP3 audio (Listen button)
 ```
 
 **For Q&A**, the assistant receives the full structured context (summary + rights + provisions + penalties + source text) and is instructed to:
@@ -97,11 +102,13 @@ flowchart TB
         E[topics.py]
         F[prompts.py]
         G[llm.py]
+        L[tts.py]
     end
 
     subgraph AI["AI Layer"]
         H[Groq API]
         I[Llama 3.3 70B Versatile]
+        M[gTTS - Google Text-to-Speech]
     end
 
     subgraph Storage["Data Layer"]
@@ -114,13 +121,17 @@ flowchart TB
     C --> D
     D --> E
     D --> G
+    D --> L
     G --> F
     G --> H
     H --> I
+    L --> M
     E --> J
     E --> K
     B -->|Auto-generate| G
     C -->|Context Q&A| G
+    A -->|Listen summary| L
+    C -->|Listen answer| L
 ```
 
 ---
@@ -136,6 +147,7 @@ flowchart TB
 | **Prompt Engineering** | Custom prompts in `prompts.py` | Controlled output format, anti-hallucination rules |
 | **Config** | `python-dotenv` | Secure API key management via `.env` |
 | **Storage** | JSON file (`data/topics.json`) | Lightweight, portable, easy to scale to DB later |
+| **Text-to-Speech** | [gTTS](https://pypi.org/project/gTTS/) | Free Google TTS; English + Hindi; no extra API key |
 | **Language** | Python 3.11+ | AI/ML ecosystem, rapid development |
 
 ---
@@ -149,6 +161,7 @@ legalx-ai-knowledge-centre/
 ├── llm.py                  # Groq API integration (process + Q&A)
 ├── prompts.py              # System & user prompts for AI pipeline
 ├── topics.py               # Topic load/save and context builder
+├── tts.py                  # Text-to-Speech — gTTS audio generation + Listen UI
 │
 ├── data/
 │   ├── sample_topics.json  # Pre-loaded demo topics (POCSO, RTI, Consumer)
@@ -188,6 +201,22 @@ legalx-ai-knowledge-centre/
 | Structured output | Fixed JSON schema in processing prompt |
 | Safe Q&A | Exact fallback string when answer unavailable |
 
+### 4. Text-to-Speech (Accessibility)
+
+Many users find it easier to **listen** than to read long legal text. The app uses **gTTS** to convert text into MP3 audio on demand.
+
+| Detail | Implementation |
+|--------|----------------|
+| Library | `gTTS` (Google Text-to-Speech) |
+| Languages | English (`en`) and Hindi (`hi`) |
+| Where available | Legal Summary (Browse / Process tabs) and AI Assistant answers |
+| UI | Language dropdown + **🔊 Listen** button → inline audio player |
+| Caching | Generated audio cached in Streamlit session state for replay |
+| API key | Not required — uses Google's public TTS endpoint |
+| Internet | Required when generating audio |
+
+**Why gTTS?** Free, simple to integrate, and sufficient for demo and internship submissions. For production, this can be upgraded to **Google Cloud Text-to-Speech** (Neural voices) without changing the UI flow.
+
 ---
 
 ## 🚀 Installation & Setup
@@ -196,6 +225,7 @@ legalx-ai-knowledge-centre/
 
 - Python 3.11 or higher
 - Groq API key ([Get free key](https://console.groq.com/))
+- Active internet connection (for Groq API and Text-to-Speech)
 
 ### Step 1 — Clone the repository
 
@@ -250,6 +280,7 @@ Open: **http://localhost:8501**
 
 - Select from pre-loaded topics: **POCSO Act**, **RTI Act**, **Consumer Protection Act**
 - View legal card, summary, key rights, provisions, penalties, and beneficiaries
+- Under **Legal Summary**, choose **English** or **Hindi** and click **🔊 Listen** to hear the summary
 
 ### Tab 2 — Process Content
 
@@ -271,6 +302,7 @@ to penalties and interest.
 
 1. Select a legal topic
 2. Ask questions in plain language
+3. After each AI reply, use **🔊 Listen** to hear the answer aloud (English or Hindi)
 
 **Sample questions:**
 
@@ -317,7 +349,8 @@ GROQ_MODEL = "llama-3.3-70b-versatile"
 | Context-based Q&A | Vector DB (Chroma/Pinecone) + LangChain/LlamaIndex |
 | Single user | Multi-user auth + admin panel |
 | Text input only | PDF/URL legal document ingestion |
-| English only | Hindi + regional language support |
+| gTTS (basic voices) | Google Cloud Neural TTS / ElevenLabs for studio-quality audio |
+| English + Hindi TTS | Regional languages (Tamil, Marathi, Bengali, etc.) |
 | Streamlit UI | React + FastAPI microservices |
 
 ---
@@ -332,6 +365,7 @@ GROQ_MODEL = "llama-3.3-70b-versatile"
 - **Key Rights:** Protection, reporting, child-friendly trial, compensation
 - **Penalties:** Imprisonment, fines, life imprisonment for severe offences
 - **Q&A:** "What is punishment under POCSO?" → Context-grounded answer
+- **Listen:** Summary or answer played as audio via **🔊 Listen** button
 
 ---
 
@@ -358,7 +392,5 @@ This project was created as part of the **LegalX AI/ML Internship Assessment**.
 ---
 
 <p align="center">
-  Built with ❤️ using Streamlit + Groq AI for <strong>LegalX</strong>
+  Built with ❤️ using Streamlit + Groq AI + gTTS for <strong>LegalX</strong>
 </p>
-# AI-Legal-Knowledge-Centre
-# AI-Legal-Knowledge-Centre
