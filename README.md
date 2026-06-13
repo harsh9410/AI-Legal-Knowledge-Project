@@ -357,3 +357,4 @@ This project was created as part of the **LegalX AI/ML Internship Assessment**.
   Built with ❤️ using Streamlit + Groq AI + gTTS for <strong>LegalX</strong>
 </p>
 # AI-Legal-Knowledge-Centr
+# AI-Legal-Knowledge-Centr
