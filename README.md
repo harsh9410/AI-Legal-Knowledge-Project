@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ⚖️ Mini LegalX AI Knowledge Centre
 
 > **LegalX AI/ML Internship — Round 2 Assessment Project**  
