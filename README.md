@@ -364,4 +364,4 @@ This project was created as part of the **LegalX AI/ML Internship Assessment**.
 =======
 # demo
 # AI-Legal-Knowledge-Project
->>>>>>> 4850f6f02062c6da999e2713123703f18b947012
+
